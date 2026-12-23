@@ -1262,6 +1262,8 @@ export function createDshRemoteControl({ controller, modelController, agents, pe
       emit(params?.threadId, 'thread/name/updated', { threadId: params?.threadId, threadName: String(params?.name ?? '') })
       return {}
     },
+    // DSH does not expose Codex background terminals through this bridge.
+    'thread/backgroundTerminals/list': () => ({ data: [], nextCursor: null }),
     'thread/queue/list': params => ({ data: queues.get(params?.threadId) ?? [], nextCursor: null }),
     'thread/queue/add': async (params, { notify }) => {
       if (!Array.isArray(params?.input)) throw invalidParams('input is required')
